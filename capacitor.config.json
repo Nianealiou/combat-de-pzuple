@@ -1,0 +1,10 @@
+{
+  "appId": "com.combatdespeuples.app",
+  "appName": "Combat des Peuples",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b0d14"
+  }
+}

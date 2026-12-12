@@ -1,0 +1,18 @@
+{
+  "name": "combat-des-peuples",
+  "version": "1.0.0",
+  "description": "Combat des Peuples — Jeu de combat Android / Web avec moteur de sprites modulaires semi-3D de profil",
+  "scripts": {
+    "dev": "npx serve www",
+    "cap:init": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}
