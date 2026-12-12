@@ -1,0 +1,681 @@
+{
+  "version": "2.0.0",
+  "style": "semi-3d-profile",
+  "cellWidth": 256,
+  "cellHeight": 256,
+  "note": "Architecture modulaire complète : corps (morphologie + musculature + sumo), têtes, yeux, coiffures, hauts, bas, chaussures, accessoires et armes. Fallback automatique sur drawPuppet() tant qu'une planche manque.",
+  "bodies": {
+    "male_slim": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "male_athletic": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {
+        "idle": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 0,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 5,
+          "ax": 0.5
+        },
+        "walk": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 2,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "punch": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 4,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "kick": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 6,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "block": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 8,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "jump": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 9,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "hit": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 10,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "ko": {
+          "src": "bodies/male_athletic_12f.png",
+          "start": 11,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        }
+      }
+    },
+    "male_muscular": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "male_ripped": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "male_sumo": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {
+        "idle": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 0,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 5,
+          "ax": 0.5
+        },
+        "walk": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 2,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "punch": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 4,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "kick": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 6,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "block": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 8,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "jump": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 9,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "hit": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 10,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "ko": {
+          "src": "bodies/male_sumo_12f.png",
+          "start": 11,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        }
+      }
+    },
+    "female_slim": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "female_athletic": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {
+        "idle": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 0,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 5,
+          "ax": 0.5
+        },
+        "walk": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 2,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "punch": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 4,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "kick": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 6,
+          "n": 2,
+          "cols": 4,
+          "rows": 3,
+          "fps": 8,
+          "ax": 0.5
+        },
+        "block": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 8,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "jump": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 9,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "hit": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 10,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        },
+        "ko": {
+          "src": "bodies/female_athletic_12f.png",
+          "start": 11,
+          "n": 1,
+          "cols": 4,
+          "rows": 3,
+          "fps": 6,
+          "ax": 0.5
+        }
+      }
+    },
+    "female_muscular": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "female_ripped": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "female_sumo": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "alien": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "alien2": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "alien3": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "heads": {
+    "oval": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "square": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "round": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "angular": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "eyes": {
+    "normal": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "fierce": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "calm": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "wide": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "glow": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "hair": {
+    "short": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "fade": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "afro": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "knot": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "dreads": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": true,
+      "anims": {}
+    },
+    "bun": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "long": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": true,
+      "anims": {}
+    },
+    "pony": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": true,
+      "anims": {}
+    },
+    "spiky": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    },
+    "braids": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": true,
+      "anims": {}
+    },
+    "mohawk": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "zBehind": false,
+      "anims": {}
+    }
+  },
+  "tops": {
+    "crop": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {
+        "idle": {
+          "src": "tops/crop_idle.png",
+          "n": 4,
+          "cols": 2,
+          "rows": 2,
+          "fps": 6,
+          "ax": 0.5
+        }
+      }
+    },
+    "tunic": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "gi": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "armor": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "bottoms": {
+    "short": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "full": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "wide": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "skirt": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {
+        "idle": {
+          "src": "bottoms/skirt_idle.png",
+          "n": 4,
+          "cols": 2,
+          "rows": 2,
+          "fps": 6,
+          "ax": 0.5
+        }
+      }
+    },
+    "mawashi": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "kilt": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "shoes": {
+    "wraps": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "sandals": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "boots": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "sneakers": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "accessories": {
+    "belt": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "glove": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "beads": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "band": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "mask": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "facial_stubble": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "facial_goatee": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "facial_beard": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "facial_mustache": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_conical": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_fez": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_turban": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_wrap": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_cap": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_kufi": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "hat_fur": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  },
+  "weapons": {
+    "stick": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "tonfa": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "spear": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "blade": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    },
+    "nunchaku": {
+      "stand": 0.8,
+      "feet": 0.94,
+      "tintable": true,
+      "anims": {}
+    }
+  }
+}
