@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Combat des Peuples — Édition Mondiale",
+  "short_name": "Combat Peuples",
+  "description": "Jeu de combat semi-3D de profil avec 48 pays, 60 disciplines martiales et personnalisation complète.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

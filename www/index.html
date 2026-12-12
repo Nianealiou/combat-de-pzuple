@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1A1245">
+<title>Combat des Peuples</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0d14">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<div id="wrap"><canvas id="cv"></canvas></div>
+
+<div id="controls">
+  <div id="stick"><div id="knob"></div></div>
+  <button class="b" data-k="esc" id="escBtn">🖐<small>Se dégager</small></button>
+  <div class="pad left">
+    <button class="b cr padonly" data-k="crouch">⬇<small>Baisser</small></button>
+    <button class="b padonly" data-k="left">◀</button>
+    <button class="b padonly" data-k="right">▶</button>
+  </div>
+  <div class="pad right">
+    <button class="b p" data-k="punch">👊<small>Poing</small></button>
+    <button class="b k" data-k="kick">🦶<small>Pied</small></button>
+    <button class="b s" data-k="special" id="spBtn">★<small>Spécial</small></button>
+    <button class="b" data-k="block">🛡<small>Garde</small></button>
+    <button class="b" data-k="dodge" id="dodgeBtn" style="border-color:#19d3c5;background:rgba(25,211,197,.35)">💨<small>Esquive</small></button>
+    <button class="b r" data-k="run">🏃<small>Courir</small></button>
+    <button class="b padonly" data-k="jump">⬆<small>Saut</small></button>
+    <button class="b u" data-k="ult" id="ultBtn">⚡<small>Ultime</small></button>
+    <button class="b padonly cr" data-k="crouch">⬇<small>Bas</small></button>
+  </div>
+</div>
+<!-- Commandes Joueur 2 (moitié haute, portrait) -->
+<div id="p2controls">
+  <div id="p2stick"><div id="p2knob"></div></div>
+  <div class="pad left">
+    <button class="b padonly" data-k="left">◀</button>
+    <button class="b padonly" data-k="right">▶</button>
+    <button class="b cr padonly" data-k="crouch">⬇<small>Bas</small></button>
+  </div>
+  <div class="pad right">
+    <button class="b p" data-k="punch">👊<small>Poing</small></button>
+    <button class="b k" data-k="kick">🦶<small>Pied</small></button>
+    <button class="b s" data-k="special">★<small>Spécial</small></button>
+    <button class="b" data-k="block">🛡<small>Garde</small></button>
+    <button class="b" data-k="dodge" style="border-color:#19d3c5;background:rgba(25,211,197,.35)">💨<small>Esquive</small></button>
+    <button class="b r" data-k="run">🏃<small>Courir</small></button>
+    <button class="b padonly" data-k="jump">⬆<small>Saut</small></button>
+    <button class="b u" data-k="ult">⚡<small>Ultime</small></button>
+    <button class="b padonly cr" data-k="crouch">⬇<small>Bas</small></button>
+    <button class="b" data-k="esc" id="p2escBtn">🖐<small>Se dégager</small></button>
+  </div>
+</div>
+<button id="pauseBtn" aria-label="Pause">⏸</button>
+<div id="roster"><div class="rr" id="rosA"></div><div class="rr" id="rosB"></div></div>
+<div id="gBreak"></div>
+<div id="toast"></div>
+<div id="rotateTwo"><b>Tourne en PORTRAIT</b>Un joueur en haut · un joueur en bas<br><small>Puis le combat s’affiche en grand</small></div>
+<div id="twoHint">Portrait · J1 en bas · J2 en haut<br>Chacun fixe SA moitié d’écran</div>
+<div id="trainBar"><button class="tb" id="trDummy">Mannequin : passif</button><button class="tb" id="trEnd">Terminer</button></div>
+
+<!-- Splash intro : combat en fond + JOUER -->
+<div class="screen on" id="splash">
+  <div class="splashUI">
+    <h1>COMBAT DES PEUPLES</h1>
+    <div class="sub">Le défi de la Terre</div>
+    <button class="btn" id="bPlay">▶ JOUER</button>
+  </div>
+</div>
+
+<!-- Titre -->
+<div class="screen" id="title">
+  <h1>COMBAT DES PEUPLES</h1>
+  <div class="sub">Le défi de la Terre</div>
+  <p class="story" style="max-width:70vw;font-size:2.2vh;opacity:.88">Des extraterrestres défient la Terre. Choisis ton peuple, combats, sauve le monde.</p>
+
+  <div class="menuSec"><span>JOUER</span></div>
+  <div class="row">
+    <button class="btn" id="bTour">Tournoi mondial</button>
+    <button class="btn" id="bCont" style="display:none">Continuer</button>
+    <button class="btn" id="bAdv" style="border-color:var(--teal)">Solo avancé</button>
+    <button class="btn alt" id="bQuick">Combat rapide</button>
+    <button class="btn alt" id="pwaBtn" style="display:none"></button>
+  </div>
+
+  <div class="menuSec"><span>MULTIJOUEUR</span></div>
+  <div class="row">
+    <button class="btn teal" id="b2P">2 joueurs · même téléphone</button>
+    <button class="btn teal" id="bNet">2 appareils · Wi-Fi</button>
+  </div>
+
+  <div class="menuSec"><span>DIFFICULTÉ</span></div>
+  <div class="row" id="titleDiffRow" style="flex-wrap:wrap;gap:.5vh;justify-content:center">
+    <button class="btn alt sm" data-diff="1.5" id="tdFacile">Facile</button>
+    <button class="btn sm" data-diff="3.2" id="tdNormal">Normal</button>
+    <button class="btn alt sm" data-diff="5.0" id="tdDifficile">Difficile</button>
+    <button class="btn alt sm" data-diff="6.5" id="tdCauchemar">Cauchemar</button>
+  </div>
+
+  <div class="menuSec"><span>RÉGLAGES</span></div>
+  <div class="row">
+    <button class="btn alt" id="bOpt">⚙ Réglages</button>
+    <button class="btn alt" id="bCreate">Créer champion</button>
+  </div>
+  <p class="how" id="advHS" style="opacity:.7;margin-top:.8vh"></p>
+</div>
+<!-- Choix du pays -->
+<div class="screen" id="country">
+  <h2>Choisis ton pays</h2>
+  <div id="clist"></div>
+  <div class="row" style="margin-top:.8vh"><button class="btn alt" id="bCBack">Retour</button></div>
+</div>
+
+<!-- Choix du champion -->
+<div class="screen" id="select">
+  <h2 id="selTitle">Choisis ton champion</h2>
+  <div id="cards"></div>
+  <div id="pickInfo">Touche un champion pour le choisir.</div>
+  <div class="row" style="margin-top:0">
+    <button class="btn alt" id="bBack">Retour</button>
+    <button class="btn alt" id="bDiff">Difficulté : Normal</button>
+    <button class="btn alt" id="bCreate2">Créer mon champion</button>
+    <button class="btn" id="bGo" disabled>Combattre</button>
+  </div>
+</div>
+
+<!-- Face à face -->
+<div class="screen" id="versus">
+  <div id="vsLabel"></div>
+  <div class="vs-row"><div class="vs-side" id="vsP"></div><div class="vs-x">VS</div><div class="vs-side" id="vsE"></div></div>
+  <p id="vsLore"></p>
+  <p id="vsTip" style="color:var(--gold)"></p>
+  <div class="row"><button class="btn alt" id="vsKeys">Commandes et test</button><button class="btn" id="vsGo">Combattre !</button></div>
+</div>
+
+<!-- Pause -->
+<div class="screen" id="pauseScr">
+  <h2>Pause</h2>
+  <div class="row">
+    <button class="btn" id="bResume">Reprendre</button>
+    <button class="btn alt" id="bCtl2">Commandes : Croix</button>
+    <button class="btn alt" id="bSound2">Son : oui</button>
+    <button class="btn alt" id="bMusic2">Musique : oui</button>
+    <button class="btn alt" id="bQuit">Abandonner</button>
+  </div>
+</div>
+
+<!-- Fin de combat -->
+<div class="screen" id="endScr">
+  <h2 id="endT"></h2>
+  <p id="endP"></p>
+  <div class="row" id="endB"></div>
+</div>
+
+<!-- Options (dégâts, son, etc.) -->
+
+<div id="layoutEditor">
+  <h2>Personnaliser les touches</h2>
+  <p class="how">Déplace une touche. Sélectionne-la puis règle sa taille individuellement. L’aperçu reprend la forme réelle du téléphone : paysage en solo, portrait partagé en 2 joueurs.</p>
+  <div class="row"><button class="btn sm" id="laySolo">Solo · paysage</button><button class="btn sm alt" id="layTwo">2 joueurs · portrait</button></div>
+  <div id="layoutTools"><span class="toolLabel">Taille de la touche sélectionnée</span><input type="range" id="layOneSize" min="0.55" max="1.8" step="0.05" value="1"><span id="layOneSizeV">100%</span><button class="btn sm alt" id="layOneReset">Taille 100%</button></div>
+  <div id="layoutCanvas"></div>
+  <div id="layoutBar">
+    <button class="btn sm" id="layReset">Réinitialiser</button>
+    <button class="btn sm" id="laySave">③ Enregistrer</button>
+    <button class="btn alt sm" id="layClose">Fermer</button>
+  </div>
+</div>
+
+<div class="screen" id="options">
+  <h2>Options</h2>
+  <div class="brgrid" style="max-width:90vw">
+    <div class="brcol">
+      <h3>Dégâts (% de la vie)</h3>
+      <div class="k"><i>Poing</i><input type="range" id="optPunch" min="0.5" max="5" step="0.1" value="1.5"> <span id="optPunchV">1.5%</span></div>
+      <div class="k"><i>Pied</i><input type="range" id="optKick" min="0.5" max="6" step="0.1" value="2.5"> <span id="optKickV">2.5%</span></div>
+      <div class="k"><i>Spécial</i><input type="range" id="optSp" min="1" max="10" step="0.1" value="4.5"> <span id="optSpV">4.5%</span></div>
+      <div class="k"><i>Ultime</i><input type="range" id="optUlt" min="5" max="25" step="0.5" value="10"> <span id="optUltV">10%</span></div>
+      <div class="k"><i>Prise</i><input type="range" id="optGrab" min="0.5" max="4" step="0.1" value="1.8"> <span id="optGrabV">1.8%</span></div>
+    </div>
+    <div class="brcol">
+      <h3>Audio & Affichage</h3>
+      <div class="k"><i>Volume</i><input type="range" id="optVol" min="0" max="2" step="0.1" value="1.4"> <span id="optVolV">1.4</span></div>
+      <h3 style="margin-top:1vh">Taille des touches</h3>
+      <div class="k"><i>Solo</i><input type="range" id="optBtn" min="0.6" max="1.6" step="0.05" value="1"> <span id="optBtnV">100%</span></div>
+      <div class="k"><i>2 joueurs</i><input type="range" id="optBtnTwo" min="0.6" max="1.6" step="0.05" value="1"> <span id="optBtnTwoV">100%</span></div>
+      <p class="how" style="margin:.4vh 0 0">Ajuste séparément le solo et le combat à 2 sur le même téléphone.</p>
+      <h3 style="margin-top:1.2vh">Difficulté</h3>
+      <div class="row" id="optDiffRow" style="flex-wrap:wrap;gap:.6vh">
+        <button class="btn alt sm" data-diff="1.5">Facile</button>
+        <button class="btn sm" data-diff="3.2">Normal</button>
+        <button class="btn alt sm" data-diff="5.0">Difficile</button>
+        <button class="btn alt sm" data-diff="6.5">Cauchemar</button>
+      </div>
+      <p class="how" style="margin-top:.8vh">Facile = IA lente · Cauchemar = IA très agressive et résistante.</p>
+      <p class="how">Les % sont appliqués par rapport à la vie max du champion.</p>
+    </div>
+    <div class="brcol">
+      <h3>Ambiance du combat</h3>
+      <div class="row" id="optWeatherRow" style="flex-wrap:wrap;gap:.6vh">
+        <button class="btn sm" data-weather="auto">Aléatoire</button>
+        <button class="btn alt sm" data-weather="clear">Ciel clair</button>
+        <button class="btn alt sm" data-weather="rain">Pluvieux</button>
+        <button class="btn alt sm" data-weather="snow">Neige</button>
+        <button class="btn alt sm" data-weather="dry">Sec</button>
+        <button class="btn alt sm" data-weather="humid">Humide</button>
+      </div>
+      <p class="how" style="margin-top:.4vh">« Aléatoire » tire une ambiance différente à chaque combat.</p>
+      <h3 style="margin-top:1.2vh">Durée du combat</h3>
+      <div class="k"><i>Chrono</i><input type="range" id="optDur" min="10" max="100" step="10" value="70"> <span id="optDurV">70s</span></div>
+      <div class="row" style="margin-top:.4vh"><button class="btn alt sm" id="optDurInf">Illimité</button></div>
+      <p class="how" style="margin-top:.4vh">De 10 à 100 secondes par manche, ou illimité (pas de chrono).</p>
+    </div>
+  </div>
+  <div class="menuSec" style="margin-top:1.2vh"><span>COMMANDES</span></div>
+  <div class="row" style="flex-wrap:wrap;gap:.7vh">
+    <button class="btn alt sm" id="bCtl">Commandes : Croix</button>
+    <button class="btn alt sm" id="bCtlP1">Joueur 1 : Croix</button>
+    <button class="btn alt sm" id="bCtlP2">Joueur 2 : Croix</button>
+    <button class="btn alt sm" id="bSound">Son : oui</button>
+    <button class="btn alt sm" id="bMusic">Musique : oui</button>
+    <button class="btn alt sm" id="bLayout">🎛 Modifier les touches</button>
+  </div>
+  <div class="row" style="margin-top:1.2vh">
+    <button class="btn alt" id="optBack">Retour</button>
+    <button class="btn" id="optSave">Enregistrer</button>
+  </div>
+</div>
+
+<!-- Fenêtre des commandes (avant le combat) -->
+<div class="screen" id="brief">
+  <h2 id="brTitle">Commandes</h2>
+  <div class="brgrid">
+    <div class="brcol" id="brKeys"></div>
+    <div class="brcol" id="brMoves"></div>
+  </div>
+  <p class="how" style="margin:.2vh 0 .8vh">Chaque champion se joue un peu différemment : teste ses coups avant de combattre.</p>
+  <div class="row" style="margin-top:0"><button class="btn alt" id="brBack">Retour</button><button class="btn alt" id="brTrain">S’entraîner</button><button class="btn" id="brGo">Combattre</button></div>
+</div>
+
+<!-- Création de champion -->
+<div class="screen" id="creator">
+  <h2>Créer mon champion</h2>
+  <div class="crgrid">
+    <div class="crleft">
+      <canvas id="crPrev" width="180" height="270"></canvas>
+      <button class="btn alt crmini" id="crRand">🎲 Aléatoire</button>
+    </div>
+    <div class="crright">
+      <div class="crtabs" id="crTabs">
+        <button class="crtab on" data-tab="id">Identité</button>
+        <button class="crtab" data-tab="body">Corps & Visage</button>
+        <button class="crtab" data-tab="cloth">Cheveux & Tenue</button>
+        <button class="crtab" data-tab="gear">Accessoires & Arme</button>
+      </div>
+      <div class="crform" id="crForm">
+        <div class="crpane on" data-pane="id">
+          <label>Nom <input id="crName" maxlength="16" placeholder="Ton champion"></label>
+          <label>Pays <select id="crCountry"></select></label>
+          <label>Peuple et style <select id="crBase"></select></label>
+          <label>Sexe <select id="crSex"><option value="m">Homme</option><option value="f">Femme</option></select></label>
+          <label>Personnalité <select id="crArch"></select></label>
+          <label>Technique <select id="crTech"></select></label>
+          <button class="btn alt crmini" id="crSee">▶ Voir la technique en action</button>
+        </div>
+        <div class="crpane" data-pane="body">
+          <label>Taille <input id="crHeight" type="range" min="0.85" max="1.15" step="0.03" value="1"><span id="crHeightVal">100%</span></label>
+          <label>Musculature <select id="crMuscle"></select></label>
+          <label>Corpulence <select id="crBulk"></select></label>
+          <label>Type de tête <select id="crHead"></select></label>
+          <label>Yeux <select id="crEyeStyle"></select></label>
+          <div class="swl">Couleur des yeux</div><div class="sw" id="crEyeCol"></div>
+          <label>Barbe / Moustache <select id="crFacial"></select></label>
+          <label>Marques / Peinture <select id="crPaint"></select></label>
+          <div class="swl">Teint de peau</div><div class="sw" id="crSkin"></div>
+        </div>
+        <div class="crpane" data-pane="cloth">
+          <label>Coiffure <select id="crHs"></select></label>
+          <div class="swl">Couleur cheveux</div><div class="sw" id="crHair"></div>
+          <label>Style du haut <select id="crTopStyle"></select></label>
+          <div class="swl">Couleur haut</div><div class="sw" id="crTop"></div>
+          <label>Style du bas <select id="crLegs"></select></label>
+          <div class="swl">Couleur bas</div><div class="sw" id="crBot"></div>
+          <div class="swl">Ceinture</div><div class="sw" id="crBelt"></div>
+          <label>Chaussures <select id="crShoes"></select></label>
+          <div class="swl">Couleur chaussures</div><div class="sw" id="crFeet"></div>
+        </div>
+        <div class="crpane" data-pane="gear">
+          <label>Couvre-chef <select id="crHat"></select></label>
+          <div class="swl">Couleur couvre-chef</div><div class="sw" id="crHatCol"></div>
+          <div class="swl">Bandeau frontal</div><div class="sw" id="crBand"></div>
+          <div class="swl">Masque</div><div class="sw" id="crMask"></div>
+          <div class="swl">Gants / Bandages</div><div class="sw" id="crGlove"></div>
+          <div class="swl">Collier / Perles</div><div class="sw" id="crBeads"></div>
+          <label>Arme <select id="crWeapon"></select></label>
+          <div class="swl">Couleur arme</div><div class="sw" id="crWeaponCol"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:.6vh"><button class="btn alt" id="crBack">Retour</button><button class="btn" id="crSave">Enregistrer</button></div>
+</div>
+
+<!-- Fenêtre de démonstration des techniques -->
+<div id="demoBar">
+  <div id="dmName" class="dmn"></div>
+  <div id="dmInfo" class="dmi">Choisis une technique à voir.</div>
+  <div class="dmb">
+    <button class="tb" id="dSp">★ Spécial</button><button class="tb" id="dGsp">🖐 Prise spéciale</button>
+    <button class="tb" id="dGm" style="grid-column:1/span 2">🖐 Autres prises (touche après touche)</button>
+    <button class="tb" id="dUlt">⚡ Ultime</button><button class="tb" id="dC0">Combo 1</button>
+    <button class="tb" id="dC1">Combo 2</button><button class="tb" id="dC2">Combo 3</button>
+    <button class="tb" id="dClose" style="grid-column:1/span 2">Fermer</button>
+  </div>
+</div>
+
+<div id="rotate">Tourne ton téléphone en mode paysage 📱↔️</div>
+
+
+<script id="sprites" type="application/json">{}</script>
+<script id="audiopack" type="application/json">{}</script>
+
+<!-- Core -->
+<script defer src="src/core/config.js"></script>
+<script defer src="src/core/utils.js"></script>
+
+<!-- Data -->
+<script defer src="src/data/countries.js"></script>
+<script defer src="src/data/disciplines.js"></script>
+<script defer src="src/data/archetypes.js"></script>
+<script defer src="src/data/custom-fighters.js"></script>
+
+<!-- Audio -->
+<script defer src="src/audio/audio-engine.js"></script>
+<script defer src="src/audio/music-ambient.js"></script>
+
+<!-- Engine -->
+<script defer src="src/engine/input.js"></script>
+<script defer src="src/engine/combat.js"></script>
+<script defer src="src/engine/ai.js"></script>
+<script defer src="src/engine/match.js"></script>
+
+<!-- Render -->
+<script defer src="src/render/stages.js"></script>
+<script defer src="src/render/puppet.js"></script>
+<script defer src="src/render/sprite-engine.js"></script>
+<script defer src="src/render/camera-hud.js"></script>
+
+<!-- Network -->
+<script defer src="src/net/webrtc-p2p.js"></script>
+
+<!-- UI -->
+<script defer src="src/ui/menus.js"></script>
+<script defer src="src/ui/creator-demo.js"></script>
+<script defer src="src/ui/options.js"></script>
+<script defer src="src/ui/layout-editor.js"></script>
+<script defer src="src/ui/pwa.js"></script>
+
+<!-- Bootstrap & Main Loop -->
+<script defer src="src/main.js"></script>
+</body>
+</html>
