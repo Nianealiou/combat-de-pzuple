@@ -71,7 +71,10 @@
   <div class="splashUI">
     <h1>COMBAT DES PEUPLES</h1>
     <div class="sub">Le défi de la Terre</div>
-    <button class="btn" id="bPlay">▶ JOUER</button>
+    <div class="splashBtns">
+      <button class="btn" id="bPlay" type="button" onclick="window._enteredTitle=true;document.getElementById('splash').classList.remove('on');document.getElementById('title').classList.add('on');if(window.enterTitleFromSplash){try{window.enterTitleFromSplash(event);}catch(e){console.error(e);}}">▶ JOUER</button>
+      <button class="btn alt" id="pwaSplashBtn" type="button" style="display:none">📲 Installer le jeu</button>
+    </div>
   </div>
 </div>
 
