@@ -2,8 +2,11 @@
 /* =====================================================================
    MAIN BOOTSTRAP & GAME LOOP
    ===================================================================== */
+window._enteredTitle = false;
+
 /* --- Splash intro : combat démo en fond --- */
 function startSplashDemo(){
+  if (window._enteredTitle) return;
   try{
     resize();
     const ids=Object.keys(FIGHTERS).filter(k=>{
@@ -33,10 +36,11 @@ function startSplashDemo(){
     document.body.classList.add('demo','fight');
     document.body.classList.remove('two','held','train');
     document.body.classList.add('train'); // train pour vie infinie
-    show('splash');
-    // Force splash transparent
-    const sp=$('#splash');
-    if(sp){sp.style.background='transparent';sp.style.backgroundImage='none';}
+    if (!window._enteredTitle) {
+      show('splash');
+      const sp=$('#splash');
+      if(sp){sp.style.background='transparent';sp.style.backgroundImage='none';}
+    }
     try{initAudio();startAmbient(M.stage||'togo');}catch(e){}
   }catch(err){
     console.error('splash demo',err);
@@ -46,30 +50,43 @@ function startSplashDemo(){
     show('title');
   }
 }
+
 let _playLock=0;
 function enterTitleFromSplash(ev){
+  window._enteredTitle = true;
   if(ev&&ev.type==='touchend'){try{ev.preventDefault();}catch(e){}}
   const nowMs=Date.now();
-  if(nowMs-_playLock<250)return;
+  if(nowMs-_playLock<200)return;
   _playLock=nowMs;
-  try{initAudio();}catch(e){}
+  // Transition DOM immédiate pour ne jamais rester bloqué sur le splash
+  try{
+    const sp=document.getElementById('splash'), tt=document.getElementById('title');
+    if(sp)sp.classList.remove('on');
+    if(tt)tt.classList.add('on');
+  }catch(e){}
   M=null;paused=false;
   document.body.classList.remove('fight','train','demo','held','two');
+  try{initAudio();}catch(e){}
   try{resetInputs();stopAllSound();}catch(e){}
   try{goFull('landscape');}catch(e){}
-  try{toTitle();}catch(e){console.error('toTitle',e);show('title');}
+  try{toTitle();}catch(e){console.error('toTitle',e);try{show('title');}catch(_){}}
   try{menuMusic();sfx('go');}catch(e){}
 }
+window.enterTitleFromSplash=enterTitleFromSplash;
+
 function bindPlayBtn(){
   const bp=document.getElementById('bPlay');
   if(!bp||bp.dataset.bound)return;
   bp.dataset.bound='1';
-  bp.addEventListener('click',enterTitleFromSplash);
-  bp.addEventListener('touchend',enterTitleFromSplash,{passive:false});
+  // Le navigateur Android déclenche déjà un événement click après le toucher.
+  // Un seul gestionnaire évite les doubles lancements et les transitions concurrentes.
+  bp.addEventListener('click', function(ev){
+    ev.preventDefault();
+    enterTitleFromSplash(ev);
+  });
 }
 bindPlayBtn();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindPlayBtn);
-
 
 // Initialisation des données, réglages et interface au chargement
 window.__refreshPortraits = () => document.querySelectorAll('.card canvas').forEach(cv => portrait(cv, cv.dataset.id));
@@ -89,15 +106,13 @@ if (typeof initPWA === "function") initPWA();
 PB.dmg = DMG_CFG.punch / DMG_SCALE;
 KB.dmg = DMG_CFG.kick / DMG_SCALE;
 SW.dmg = (DMG_CFG.kick * 0.8) / DMG_SCALE;
+
 /* ---------- Boucle principale ---------- */
 let last=performance.now();
 function loop(t){
   const dt=Math.min(.033,(t-last)/1000);last=t;now=t/1000;
   gfxTick(dt);
   if(NET.inMatch&&NET.role==='guest'){
-    // Combat en ligne, côté invité : l'hôte fait autorité sur la simulation (évite tout
-    // désaccord entre les deux téléphones) ; on envoie juste nos intentions et on affiche
-    // l'état reçu avec le même pipeline de rendu que le solo.
     try{netSendInput();}catch(e){}
     try{if(NET.lastSnap)applyNetSnapshot(NET.lastSnap);}catch(e){console.error('applyNetSnapshot',e);}
     try{draw();}catch(e){console.error('draw',e);}
@@ -123,8 +138,7 @@ function loop(t){
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
+
 // Lancement : splash avec combat en fond
-setTimeout(()=>{try{startSplashDemo();}catch(e){console.error(e);show('title');}},350);
-setTimeout(()=>{if(!M||!M.demo){try{startSplashDemo();}catch(e){}}},900);
-
-
+setTimeout(()=>{if(!window._enteredTitle){try{startSplashDemo();}catch(e){console.error(e);show('title');}}},60);
+setTimeout(()=>{if(!window._enteredTitle&&(!M||!M.demo)){try{startSplashDemo();}catch(e){}}},900);
