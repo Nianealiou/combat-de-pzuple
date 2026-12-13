@@ -215,7 +215,7 @@ const SAVE_KEY='cdp_save';
 function saveTour(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({pid:T.pid,cid:T.cid,cont:T.cont,steps:T.steps,i:T.i}));}catch(e){}}
 function clearTour(){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}
 function loadTour(){try{const t=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(t&&FIGHTERS[t.pid]&&t.steps.every(x=>FIGHTERS[x.eid]))return t;}catch(e){}return null;}
-function updateContinue(){const t=loadTour(),b=$('#bCont');b.style.display=t?'':'none';if(t)b.textContent='Continuer : '+FIGHTERS[t.pid].name+' (combat '+(t.i+1)+'/'+t.steps.length+')';}
+function updateContinue(){const t=loadTour(),b=$('#bCont');if(!b)return;const ok=t&&FIGHTERS[t.pid];b.style.display=ok?'':'none';if(ok)b.textContent='Continuer : '+FIGHTERS[t.pid].name+' (combat '+(t.i+1)+'/'+t.steps.length+')';}
 function startTournament(pid){
   const me=FIGHTERS[pid],cid=me.cid,cont=COUNTRIES[cid].cont;let steps=[];
   const fresh=gen=>{let e=gen(),n=0;while((steps.some(s=>s.eid===e)||e===pid)&&n++<10)e=gen();return e;};
