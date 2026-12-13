@@ -46,31 +46,45 @@ function startSplashDemo(){
     show('title');
   }
 }
-$('#bPlay').onclick=()=>{
+let _playLock=0;
+function enterTitleFromSplash(ev){
+  if(ev&&ev.type==='touchend'){try{ev.preventDefault();}catch(e){}}
+  const nowMs=Date.now();
+  if(nowMs-_playLock<250)return;
+  _playLock=nowMs;
   try{initAudio();}catch(e){}
   M=null;paused=false;
   document.body.classList.remove('fight','train','demo','held','two');
   try{resetInputs();stopAllSound();}catch(e){}
-  goFull('landscape');
-  toTitle();
+  try{goFull('landscape');}catch(e){}
+  try{toTitle();}catch(e){console.error('toTitle',e);show('title');}
   try{menuMusic();sfx('go');}catch(e){}
-};
+}
+function bindPlayBtn(){
+  const bp=document.getElementById('bPlay');
+  if(!bp||bp.dataset.bound)return;
+  bp.dataset.bound='1';
+  bp.addEventListener('click',enterTitleFromSplash);
+  bp.addEventListener('touchend',enterTitleFromSplash,{passive:false});
+}
+bindPlayBtn();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindPlayBtn);
 
 
 // Initialisation des données, réglages et interface au chargement
 window.__refreshPortraits = () => document.querySelectorAll('.card canvas').forEach(cv => portrait(cv, cv.dataset.id));
-loadCustom();
-bindCreator();
-updateContinue();
-updateAdvHS();
-loadSprites();
-setMuted(muted);
-setMusic(musicOn);
-setCtl(CTL);
-setCtl2(CTL2);
-loadBtnScales();
-loadLay();
-bindLayoutUI();
+try{loadCustom();}catch(e){console.error(e);}
+try{bindCreator();}catch(e){console.error(e);}
+try{updateContinue();}catch(e){console.error(e);}
+try{updateAdvHS();}catch(e){console.error(e);}
+try{loadSprites();}catch(e){console.error(e);}
+try{setMuted(muted);}catch(e){}
+try{setMusic(musicOn);}catch(e){}
+try{setCtl(CTL);}catch(e){}
+try{setCtl2(CTL2);}catch(e){}
+try{loadBtnScales();}catch(e){}
+try{loadLay();}catch(e){}
+try{bindLayoutUI();}catch(e){console.error(e);}
 if (typeof initPWA === "function") initPWA();
 PB.dmg = DMG_CFG.punch / DMG_SCALE;
 KB.dmg = DMG_CFG.kick / DMG_SCALE;
