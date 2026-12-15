@@ -2,7 +2,7 @@
 /* =====================================================================
    PWA — Installation raccourci Android Chrome & Mise à jour GitHub
    ===================================================================== */
-const LOCAL_BUILD = '20261213-0400';
+const LOCAL_BUILD = '20261215-2200';
 let _deferredInstall = null;
 let _waitingWorker = null;
 let _remoteUpdate = null; // { build, version } si version.json sur GitHub est plus récent

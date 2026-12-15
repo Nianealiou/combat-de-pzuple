@@ -55,11 +55,25 @@ function updateAdvHS(){
 }
 
 /* --- Boutons --- */
-$('#bTour').onclick=()=>{initAudio();goFull('landscape');try{sfx('go');}catch(e){}G.mode='tournoi';buildCountries();show('country');};
-$('#bAdv').onclick=()=>{initAudio();goFull('landscape');try{sfx('go');}catch(e){}G.mode='avance';buildCountries();show('country');};
-$('#bQuick').onclick=()=>{initAudio();goFull('landscape');try{sfx('go');}catch(e){}G.mode='rapide';buildCountries();show('country');};
-$('#bCreate').onclick=()=>{initAudio();openCreator('title');};
-$('#bCont').onclick=()=>{initAudio();goFull();const t=loadTour();if(!t)return;T=t;G.briefed[T.pid]=1;G.mode='tournoi';nextFight();};
+function safeOn(id, fn){
+  const el=document.getElementById(id);
+  if(el)el.onclick=ev=>{try{fn(ev);}catch(err){console.error('btn:'+id,err);}};
+}
+function bindTitleButtons(){
+  safeOn('bTour',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}try{sfx('go');}catch(e){}G.mode='tournoi';buildCountries();show('country');});
+  safeOn('bAdv',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}try{sfx('go');}catch(e){}G.mode='avance';buildCountries();show('country');});
+  safeOn('bQuick',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}try{sfx('go');}catch(e){}G.mode='rapide';buildCountries();show('country');});
+  safeOn('bCreate',()=>{try{initAudio();}catch(e){}openCreator('title');});
+  safeOn('bCont',()=>{try{initAudio();}catch(e){}try{goFull();}catch(e){}const t=loadTour();if(!t)return;T=t;G.briefed[T.pid]=1;G.mode='tournoi';nextFight();});
+  safeOn('bOpt',()=>{try{initAudio();}catch(e){}openOptions();});
+  safeOn('b2P',()=>{try{initAudio();}catch(e){}chooseTwoFormat();});
+  safeOn('bNet',()=>{try{initAudio();}catch(e){}try{goFull();}catch(e){}openNet();});
+  document.querySelectorAll('#titleDiffRow button[data-diff]').forEach(b=>{
+    b.onclick=()=>setDiff(b.dataset.diff);
+  });
+}
+window.bindTitleButtons=bindTitleButtons;
+bindTitleButtons();
 function syncDiffUI(){
   const lab=(DIFFS.find(d=>d[0]===G.diff)||DIFFS[1])[1];
   if($('#bDiff'))$('#bDiff').textContent='Difficulté : '+lab;
@@ -91,8 +105,8 @@ if($('#bCtlP1'))$('#bCtlP1').onclick=()=>setCtl(CTL==='pad'?'stick':'pad');
 if($('#bCtlP2'))$('#bCtlP2').onclick=()=>setCtl2(CTL2==='pad'?'stick':'pad');
 $('#bCtl2').onclick=()=>setCtl(CTL==='pad'?'stick':'pad');
 /* Multi local / Wi-Fi */
-$('#bOpt').onclick=()=>{initAudio();openOptions();};
-$('#b2P').onclick=()=>{initAudio();chooseTwoFormat();};
+safeOn('bOpt',()=>{try{initAudio();}catch(e){}openOptions();});
+safeOn('b2P',()=>{try{initAudio();}catch(e){}chooseTwoFormat();});
 function chooseTwoFormat(){
   endScreen('2 joueurs · même téléphone','Choisissez le format du combat :',[
     ['1 contre 1',()=>startTwoPicks(1)],
@@ -105,7 +119,7 @@ function startTwoPicks(n){
   G.twoStep=1;
   G.country=null;buildCountries();show('country');
 }
-$('#bNet').onclick=()=>{initAudio();goFull();openNet();};
+safeOn('bNet',()=>{try{initAudio();}catch(e){}try{goFull();}catch(e){}openNet();});
 function openOptions(){
   const o=DMG_CFG;
   $('#optPunch').value=o.punch;$('#optPunchV').textContent=o.punch+'%';
