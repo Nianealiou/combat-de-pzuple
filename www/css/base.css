@@ -6,13 +6,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:mani
 canvas{display:block;background:#000;touch-action:none}
 
 /* ---------- Écrans (menus) plus riches ---------- */
-.screen{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;
-  padding:2vh 4vw;text-align:center;
+.screen{position:fixed;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:2vh 4vw;text-align:center;pointer-events:none;
   background:
    repeating-linear-gradient(90deg,rgba(255,60,60,.08) 0 12px,rgba(255,200,61,.08) 12px 24px,rgba(25,211,197,.08) 24px 36px,transparent 36px 48px),
    radial-gradient(ellipse at 50% 20%,rgba(255,122,26,.18),transparent 55%),
    linear-gradient(180deg,#1b1440 0%,#0d0a1f 60%,#05030f 100%)}
-.screen.on{display:flex}
+.screen.on{display:flex;pointer-events:auto}
+#title.on{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2.2vh 4vw 3.5vh}
 h1{margin:0;font-size:min(12vh,10vw);font-weight:900;font-style:italic;letter-spacing:2px;color:var(--gold);
   text-shadow:0 4px 0 #b3400a,0 8px 0 #4a1a05,0 0 30px rgba(255,120,30,.55);-webkit-text-stroke:1.5px #2a0a02;line-height:1}
 h2{margin:0 0 1vh;font-size:5.6vh;font-weight:900;font-style:italic;color:var(--gold);text-shadow:0 3px 0 #b3400a,0 0 18px rgba(255,200,61,.4);text-transform:uppercase}

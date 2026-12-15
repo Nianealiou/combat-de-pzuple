@@ -89,7 +89,8 @@ body.two #twoHint{font-size:2.2vh;padding:1vh 2.5vw}
   background-color:transparent!important;
   pointer-events:none;z-index:12;
 }
-#splash.screen.on{display:flex!important;pointer-events:auto!important}
+#splash.screen:not(.on){display:none!important;pointer-events:none!important}
+#splash.screen.on{display:flex!important;pointer-events:auto!important;z-index:30}
 #splash .splashUI{
   pointer-events:auto;text-align:center;z-index:3;
   padding:2.5vh 4vw 3vh;border-radius:2vh;
