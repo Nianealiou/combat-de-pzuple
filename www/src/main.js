@@ -69,6 +69,8 @@ function enterTitleFromSplash(ev){
   try{initAudio();}catch(e){}
   try{resetInputs();stopAllSound();}catch(e){}
   try{goFull('landscape');}catch(e){}
+  try{if(typeof bindTitleButtons==='function')bindTitleButtons();}catch(e){}
+  try{if(typeof updatePwaBtn==='function')updatePwaBtn();}catch(e){}
   try{toTitle();}catch(e){console.error('toTitle',e);try{show('title');}catch(_){}}
   try{menuMusic();sfx('go');}catch(e){}
 }
@@ -78,12 +80,8 @@ function bindPlayBtn(){
   const bp=document.getElementById('bPlay');
   if(!bp||bp.dataset.bound)return;
   bp.dataset.bound='1';
-  // Le navigateur Android déclenche déjà un événement click après le toucher.
-  // Un seul gestionnaire évite les doubles lancements et les transitions concurrentes.
-  bp.addEventListener('click', function(ev){
-    ev.preventDefault();
-    enterTitleFromSplash(ev);
-  });
+  bp.addEventListener('click',enterTitleFromSplash);
+  bp.addEventListener('touchend',enterTitleFromSplash,{passive:false});
 }
 bindPlayBtn();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindPlayBtn);
