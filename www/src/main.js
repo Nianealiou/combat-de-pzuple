@@ -70,6 +70,16 @@ function enterTitleFromSplash(ev){
   try{resetInputs();stopAllSound();}catch(e){}
   try{goFull('landscape');}catch(e){}
   try{if(typeof bindTitleButtons==='function')bindTitleButtons();}catch(e){}
+try{
+  const fb=(id,fn)=>{const el=document.getElementById(id);if(el&&!el.onclick)el.onclick=ev=>{try{fn(ev);}catch(err){console.error('fb:'+id,err);}};};
+  fb('bTour',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}G.mode='tournoi';buildCountries();show('country');});
+  fb('bAdv',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}G.mode='avance';buildCountries();show('country');});
+  fb('bQuick',()=>{try{initAudio();}catch(e){}try{goFull('landscape');}catch(e){}G.mode='rapide';buildCountries();show('country');});
+  fb('bCreate',()=>{try{initAudio();}catch(e){}openCreator('title');});
+  fb('bOpt',()=>{try{initAudio();}catch(e){}openOptions();});
+  fb('b2P',()=>{try{initAudio();}catch(e){}chooseTwoFormat();});
+  fb('bNet',()=>{try{initAudio();}catch(e){}openNet();});
+}catch(e){}
   try{if(typeof updatePwaBtn==='function')updatePwaBtn();}catch(e){}
   try{toTitle();}catch(e){console.error('toTitle',e);try{show('title');}catch(_){}}
   try{menuMusic();sfx('go');}catch(e){}
