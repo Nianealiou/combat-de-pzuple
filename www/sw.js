@@ -1,4 +1,4 @@
-const BUILD = '20261215-2200';
+const BUILD = '20261216-1015';
 const CACHE_NAME = 'cdp-cache-' + BUILD;
 const CORE_ASSETS = [
   './',
